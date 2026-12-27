@@ -3,6 +3,7 @@ package io.github.snjake.snjakeye;
 import android.util.Log;
 
 import java.io.Closeable;
+import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -81,11 +82,12 @@ final class CameraServer implements Closeable {
         socket.setSoTimeout(8000);
         socket.startHandshake();
         DataInputStream in = new DataInputStream(socket.getInputStream());
-        DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+        DataOutputStream out = new DataOutputStream(new BufferedOutputStream(socket.getOutputStream(), 256 * 1024));
         CompletableFuture<Boolean> decision = new CompletableFuture<>();
         events.confirm(Pairing.code(socket, in), decision);
         boolean accepted = decision.get(35, TimeUnit.SECONDS);
         out.writeBoolean(accepted);
+        out.flush();
         if (!accepted) return;
         streaming = true;
         events.streaming();
@@ -99,6 +101,7 @@ final class CameraServer implements Closeable {
             out.writeByte(frame.rotation() / 90);
             out.writeBoolean(frame.front());
             out.write(frame.jpeg());
+            out.flush();
         }
     }
 

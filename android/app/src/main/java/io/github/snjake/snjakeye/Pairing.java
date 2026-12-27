@@ -17,22 +17,24 @@ import javax.net.ssl.SSLSocket;
 final class Pairing {
     private static final String ALIAS = "SnJakEye";
 
-    static SSLContext context() throws GeneralSecurityException, IOException {
+    private static SSLContext current;
+
+    static synchronized SSLContext context() throws GeneralSecurityException, IOException {
+        if (current != null) return current;
         KeyStore keys = KeyStore.getInstance("AndroidKeyStore");
         keys.load(null);
-        if (!keys.containsAlias(ALIAS)) {
-            KeyPairGenerator generator = KeyPairGenerator.getInstance("EC", "AndroidKeyStore");
-            generator.initialize(new KeyGenParameterSpec.Builder(ALIAS,
-                    KeyProperties.PURPOSE_SIGN | KeyProperties.PURPOSE_VERIFY)
-                    .setDigests(KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA384,
-                            KeyProperties.DIGEST_SHA512).build());
-            generator.generateKeyPair();
-        }
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("EC", "AndroidKeyStore");
+        // Conscrypt supplies an already hashed TLS transcript to the keystore.
+        generator.initialize(new KeyGenParameterSpec.Builder(ALIAS,
+                KeyProperties.PURPOSE_SIGN | KeyProperties.PURPOSE_VERIFY)
+                .setDigests(KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256).build());
+        generator.generateKeyPair();
         KeyManagerFactory managers = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
         managers.init(keys, null);
         SSLContext context = SSLContext.getInstance("TLS");
         context.init(managers.getKeyManagers(), null, null);
-        return context;
+        current = context;
+        return current;
     }
 
     static String code(SSLSocket peer, DataInputStream input) throws Exception {
