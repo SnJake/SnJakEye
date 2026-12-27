@@ -1,8 +1,10 @@
 # SnJakEye
 
-[Русская версия](README.ru.md) · [Builds](https://github.com/SnJake/SnJakEye/actions/workflows/build.yml) · [MIT license](LICENSE)
+[Русская версия](README.ru.md) · [Releases](https://github.com/SnJake/SnJakEye/releases) · [MIT license](LICENSE)
 
 Use your Android phone as a webcam on Windows. Connect over **Wi-Fi** or a **USB data cable**, then select **SnJakEye Camera** in a desktop app that supports DirectShow.
+
+**[Download for Windows x64 (ZIP)](https://github.com/SnJake/SnJakEye/releases/latest/download/SnJakEye-Windows-x64.zip)** · **[Download for Android (APK)](https://github.com/SnJake/SnJakEye/releases/latest/download/SnJakEye-Android.apk)**
 
 Switch between the front and rear cameras from either device. The Windows preview shows the same framing and mirroring that other apps receive.
 
@@ -12,11 +14,11 @@ Switch between the front and rear cameras from either device. The Windows previe
 
 You need an Android 8.0+ phone with a camera and a 64-bit Windows 10 or 11 PC. Both apps use English or Russian based on the system language.
 
-1. Open a successful [build on the main branch](https://github.com/SnJake/SnJakEye/actions/workflows/build.yml?query=branch%3Amain) and download the **SnJakEye** artifact while signed in to GitHub. You can also [build locally](#build-from-source).
-2. Install `SnJakEye-Android-debug.apk` on your phone. Open SnJakEye and allow camera access.
+1. Download both files above or visit the [latest release](https://github.com/SnJake/SnJakEye/releases/latest) for installation notes and checksums.
+2. Install `SnJakEye-Android.apk` on your phone. Open SnJakEye and allow camera access.
 3. Extract **all** of `SnJakEye-Windows-x64.zip` to a folder you plan to keep. Run `SnJakEye.exe`. The app registers the virtual camera for your Windows account. Leave the `camera` folder next to the executable.
 
-These are development builds. Each clean CI environment may sign its APK with a different debug key. If Android rejects an update due to a signature mismatch, uninstall the previous SnJakEye build first. This resets its settings.
+**Switching from a debug build?** The release APK uses a different signing key. If you have the debug APK installed, uninstall it before installing the release. This resets the app’s settings. Future releases can update the signed app in place.
 
 ### Wi-Fi
 

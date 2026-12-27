@@ -15,4 +15,6 @@ local.properties
 *.aab
 *.iml
 *.pfx
+*.p12
+*.password.xml
 *.log
