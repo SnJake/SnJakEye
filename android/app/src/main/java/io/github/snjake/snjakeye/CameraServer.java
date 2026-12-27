@@ -109,7 +109,8 @@ final class CameraServer implements Closeable {
         closed = true;
         worker.interrupt();
         closeSocket(listener);
-        closeSocket(client);
+        SSLSocket socket = client;
+        if (socket != null) new Thread(() -> closeSocket(socket), "end-session").start();
     }
 
     private static void closeSocket(Closeable socket) {

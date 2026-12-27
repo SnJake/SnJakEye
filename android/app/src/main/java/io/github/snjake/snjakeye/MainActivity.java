@@ -35,6 +35,7 @@ public final class MainActivity extends ComponentActivity {
     private TextView status, title, hint, lens;
     private View flip;
     private CameraFeed feed;
+    private WifiAddress wifiAddress;
     private Session session;
     private AlertDialog dialog;
     private boolean wifi, front, paused, foreground;
@@ -57,6 +58,9 @@ public final class MainActivity extends ComponentActivity {
         flip = findViewById(R.id.flip);
         flip.setOnClickListener(v -> swap());
         wifi = getPreferences(MODE_PRIVATE).getBoolean("wifi", false);
+        wifiAddress = new WifiAddress(this, () -> {
+            if (foreground && wifi && !paused) refresh();
+        });
         RadioGroup modes = findViewById(R.id.modes);
         modes.check(wifi ? R.id.wifi : R.id.usb);
         modes.setOnCheckedChangeListener((group, checked) -> {
@@ -123,6 +127,7 @@ public final class MainActivity extends ComponentActivity {
     }
 
     @Override protected void onDestroy() {
+        wifiAddress.release();
         if (feed != null) feed.release();
         super.onDestroy();
     }
@@ -153,7 +158,7 @@ public final class MainActivity extends ComponentActivity {
             status.setText(R.string.starting);
             return;
         }
-        InetAddress address = wifi ? WifiAddress.find(this) : InetAddress.getLoopbackAddress();
+        InetAddress address = wifi ? wifiAddress.get() : InetAddress.getLoopbackAddress();
         if (address == null) {
             show(R.string.offline, R.string.no_wifi, R.string.wifi_hint, R.string.retry);
             return;

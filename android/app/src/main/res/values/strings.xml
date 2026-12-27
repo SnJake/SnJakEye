@@ -1,4 +1,7 @@
 <resources>
+    <string name="app_name" translatable="false">SnJakEye</string>
+    <string name="usb" translatable="false">USB</string>
+    <string name="wifi" translatable="false">Wi-Fi</string>
     <string name="waiting">Ready</string>
     <string name="live">Live</string>
     <string name="offline">Offline</string>
