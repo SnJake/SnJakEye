@@ -35,7 +35,7 @@ A temporary ADB port forward carries the video over the cable. Wi-Fi and USB tet
 ## Use the webcam
 
 - Once you see live video, open your call or capture app and select **SnJakEye Camera**. Keep the Windows client running and the phone app in the foreground.
-- Tap the two arrows on Android or click **Switch camera** on Windows. **Mirror** flips both the preview and the virtual webcam output.
+- Tap the two arrows on Android or click **Switch camera** on Windows. **Mirror** flips the preview and the webcam output for both cameras. Windows remembers this setting across restarts.
 - Turn the phone sideways to fill the 16∶9 frame. Portrait video keeps its aspect ratio with black bars. The webcam advertises **1280 × 720 at 30 fps**. Actual frame rate depends on exposure, device speed and network conditions.
 - **Disconnect** ends the stream and clears the Windows output. **Stop camera** on the phone also closes the listener and releases the camera. Putting the phone app in the background ends the session.
 - To uninstall, click **Remove** next to **Virtual webcam** before deleting the Windows folder. Use **Install** to register it again. Uninstall Android normally.
@@ -46,6 +46,7 @@ A temporary ADB port forward carries the video over the cable. Wi-Fi and USB tet
 | --- | --- |
 | Webcam missing | Start SnJakEye before opening the video app. Check that the virtual webcam is installed, then restart the video app. The filter supports 32-bit and 64-bit DirectShow clients. Apps restricted to Media Foundation or physical cameras may omit it. |
 | Black frame | Verify that the Windows preview is live. Reopen the video app after connecting. Check camera permissions and close other camera apps on the phone. |
+| Text appears backwards in Telegram video messages | [Telegram Desktop 7.5.4 flips the recording](https://github.com/telegramdesktop/tdesktop/blob/v7.5.4/Telegram/SourceFiles/ui/controls/round_video_recorder.cpp#L857). Enable **Mirror** in SnJakEye to compensate. Switch it off for apps that already show text correctly. |
 | Wi-Fi connection fails | Check the current phone address, guest network isolation, VPN settings and local access to TCP port `49731`. Do not forward this port on your router. |
 | USB connection fails | Run `adb devices`. One physical phone should report `device`. Check the cable and the authorization prompt. The client looks in the adjacent `platform-tools` folder, Android SDK locations and `PATH`. |
 | Pairing timed out | Wait for the phone to return to **Ready**, reconnect and check the new code. The prompt expires after 35 seconds. |

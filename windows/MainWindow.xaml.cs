@@ -25,7 +25,12 @@ public partial class MainWindow : Window
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         Mirror.Content = T("Mirror", "Зеркально");
+        Mirror.ToolTip = T(
+            "Flip the preview and webcam output for both cameras. Enable for mirrored Telegram video messages.",
+            "Отразить предпросмотр и выход веб-камеры для обеих камер. Включите, если Telegram зеркалит кружки.");
         using var settings = Registry.CurrentUser.CreateSubKey(Settings);
+        mirror = settings.GetValue("Mirror") is 1;
+        Mirror.IsChecked = mirror;
         Address.Text = settings.GetValue("Address") as string ?? "";
         Wifi.IsChecked = settings.GetValue("Wifi") is 1;
         try
@@ -130,7 +135,15 @@ public partial class MainWindow : Window
     }
 
     private void Flip(object sender, RoutedEventArgs e) => connection?.SwitchCamera();
-    private void ToggleMirror(object sender, RoutedEventArgs e) => mirror = Mirror.IsChecked == true;
+    private void MirrorChanged(object sender, RoutedEventArgs e)
+    {
+        bool value = Mirror.IsChecked == true;
+        if (value == mirror) return;
+        mirror = value;
+        using var settings = Registry.CurrentUser.CreateSubKey(Settings);
+        settings.SetValue("Mirror", mirror ? 1 : 0);
+    }
+
     private void Minimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void Maximize(object sender, RoutedEventArgs e) =>
         WindowState = WindowState == WindowState.Normal ? WindowState.Maximized : WindowState.Normal;

@@ -70,7 +70,8 @@
                             </StackPanel>
                         </Button>
                         <TextBlock Name="Stats" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{StaticResource Mint}" Margin="4,0"/>
-                        <CheckBox Name="Mirror" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="14,0" Click="ToggleMirror"/>
+                        <CheckBox Name="Mirror" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="14,0"
+                                  Checked="MirrorChanged" Unchecked="MirrorChanged"/>
                     </DockPanel>
                 </Grid>
             </Border>
