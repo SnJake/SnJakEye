@@ -66,7 +66,7 @@ cd SnJakEye
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
 ```
 
-The script fetches a pinned Softcam revision into `.build`, builds both filter architectures, runs the Windows tests, publishes a self-contained desktop client, builds the debug APK and runs Android lint. Close any running copy from `dist` before rebuilding.
+The script uses a local SDK at `.build\dotnet\dotnet.exe` if present, otherwise it runs `dotnet` from `PATH`. It fetches a pinned Softcam revision into `.build`, builds both filter architectures, runs the Windows tests, publishes a self-contained desktop client, builds the debug APK and runs Android lint. Close any running copy from `dist` before rebuilding.
 
 | Task | Command or output |
 | --- | --- |

@@ -3,12 +3,14 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $dist = Join-Path $root 'dist'
 $desktop = Join-Path $dist 'SnJakEye-Windows'
+$dotnet = Join-Path $root '.build\dotnet\dotnet.exe'
+if (!(Test-Path -LiteralPath $dotnet)) { $dotnet = 'dotnet' }
 Push-Location $root
 try {
     & "$PSScriptRoot\build-camera.ps1"
-    dotnet run --project tests -c Release
+    & $dotnet run --project tests -c Release
     if ($LASTEXITCODE) { throw 'Windows tests failed.' }
-    dotnet publish windows -c Release -r win-x64 --self-contained true -o $desktop `
+    & $dotnet publish windows -c Release -r win-x64 --self-contained true -o $desktop `
         -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None
     if ($LASTEXITCODE) { throw 'Windows publish failed.' }
 
