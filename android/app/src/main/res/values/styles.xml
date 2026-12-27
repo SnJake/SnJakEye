@@ -1,0 +1,20 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#0E1117</item>
+        <item name="android:colorAccent">#64E7C3</item>
+        <item name="android:navigationBarColor">#0E1117</item>
+        <item name="android:statusBarColor">#0E1117</item>
+    </style>
+    <style name="Mode">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:background">@drawable/choice</item>
+        <item name="android:textColor">@color/choice</item>
+    </style>
+</resources>

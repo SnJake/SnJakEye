@@ -1,0 +1,28 @@
+<resources>
+    <string name="waiting">Ready</string>
+    <string name="live">Live</string>
+    <string name="offline">Offline</string>
+    <string name="starting">Starting…</string>
+    <string name="back">Rear camera</string>
+    <string name="front">Front camera</string>
+    <string name="flip">Switch camera</string>
+    <string name="usb_title">USB cable</string>
+    <string name="usb_hint">Enable USB debugging, then connect in SnJakEye on Windows.</string>
+    <string name="wifi_hint">Enter this address in SnJakEye on the same network.</string>
+    <string name="no_wifi">Connect to Wi-Fi</string>
+    <string name="retry">Try again</string>
+    <string name="stop">Stop camera</string>
+    <string name="start">Start camera</string>
+    <string name="pause_hint">The camera and connection are off.</string>
+    <string name="camera_error">Camera unavailable</string>
+    <string name="permission">Allow camera access in app settings.</string>
+    <string name="settings">Open settings</string>
+    <string name="error">Cannot open connection</string>
+    <string name="confirm">Share your camera?</string>
+    <string name="code">Check that both screens show this code.\n\n%1$s</string>
+    <string name="accept">Match, share</string>
+    <string name="reject">Decline</string>
+    <string name="stream_title">Streaming via %1$s</string>
+    <string name="stream_hint">Choose SnJakEye Camera in your Windows app.</string>
+    <string name="diag">Check access and close other camera apps.</string>
+</resources>

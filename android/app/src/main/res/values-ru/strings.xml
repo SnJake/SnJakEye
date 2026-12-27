@@ -1,0 +1,28 @@
+<resources>
+    <string name="waiting">Готово</string>
+    <string name="live">В эфире</string>
+    <string name="offline">Выключено</string>
+    <string name="starting">Запуск…</string>
+    <string name="back">Основная</string>
+    <string name="front">Фронтальная</string>
+    <string name="flip">Сменить камеру</string>
+    <string name="usb_title">USB-кабель</string>
+    <string name="usb_hint">Включите отладку по USB и нажмите «Подключиться» в SnJakEye на ПК.</string>
+    <string name="wifi_hint">Введите этот адрес в SnJakEye на ПК в той же сети.</string>
+    <string name="no_wifi">Подключитесь к Wi-Fi</string>
+    <string name="retry">Повторить</string>
+    <string name="stop">Выключить камеру</string>
+    <string name="start">Включить камеру</string>
+    <string name="pause_hint">Камера и передача видео выключены.</string>
+    <string name="camera_error">Камера недоступна</string>
+    <string name="permission">Разрешите доступ к камере в настройках приложения.</string>
+    <string name="settings">Открыть настройки</string>
+    <string name="error">Не удалось открыть соединение</string>
+    <string name="confirm">Открыть доступ к камере?</string>
+    <string name="code">Проверьте, что на ПК тот же код.\n\n%1$s</string>
+    <string name="accept">Совпадает, начать</string>
+    <string name="reject">Отклонить</string>
+    <string name="stream_title">Передача по %1$s</string>
+    <string name="stream_hint">Выберите SnJakEye Camera в приложении на ПК.</string>
+    <string name="diag">Проверьте разрешения и закройте другие приложения камеры.</string>
+</resources>
