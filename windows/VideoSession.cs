@@ -26,7 +26,8 @@ public partial class MainWindow
             byte[] pixels = decoder.Decode(jpeg, length, rotation, ui.mirror);
             camera?.Send(pixels);
             if (!timer.IsRunning) timer.Start();
-            if (++count > 0 && timer.ElapsedMilliseconds >= 1000)
+            count++;
+            if (timer.ElapsedMilliseconds >= 1000)
             {
                 fps = (int)Math.Round(count / timer.Elapsed.TotalSeconds);
                 timer.Restart();

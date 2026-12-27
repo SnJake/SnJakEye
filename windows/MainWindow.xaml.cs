@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Windows;
@@ -8,7 +7,6 @@ using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using SnJakEye.Transport;
 using SnJakEye.Video;
-using static SnJakEye.Video.FrameDecoder;
 
 namespace SnJakEye;
 

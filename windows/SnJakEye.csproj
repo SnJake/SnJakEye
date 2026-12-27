@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ApplicationIcon>SnJakEye.ico</ApplicationIcon>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -13,6 +14,8 @@
     <Content Include="..\.build\camera\**\*" Link="camera\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\scripts\Windows-samples-LICENSE.txt" Link="camera\Windows-samples-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="@(Content)" ExcludeFromSingleFile="true" />
+    <InternalsVisibleTo Include="SnJakEye.Tests" />
   </ItemGroup>
   <Target Name="CheckCamera" BeforeTargets="PrepareForBuild" Condition="!Exists('..\.build\camera\x64\SnJakEyeCamera.dll')">
     <Error Text="Run scripts/build-camera.ps1 first." />

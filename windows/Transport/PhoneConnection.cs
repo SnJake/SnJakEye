@@ -27,9 +27,17 @@ internal sealed class PhoneConnection
         // The user authenticates the self-signed phone certificate by comparing the
         // session code on both displays before Android releases any camera frames.
         using var stream = new SslStream(tcp.GetStream(), false, (_, cert, _, _) => cert != null);
-        await stream.AuthenticateAsClientAsync(new SslClientAuthenticationOptions {
-            TargetHost = "SnJakEye"
-        }, timeout.Token);
+        try
+        {
+            await stream.AuthenticateAsClientAsync(new SslClientAuthenticationOptions {
+                TargetHost = "SnJakEye"
+            }, timeout.Token);
+        }
+        catch (IOException ex)
+        {
+            throw new IOException(T("Cannot reach SnJakEye. Open the app and check the connection mode.",
+                "Нет связи со SnJakEye. Откройте приложение на телефоне и проверьте режим подключения."), ex);
+        }
         byte[] nonce = RandomNumberGenerator.GetBytes(32);
         byte[] cert = stream.RemoteCertificate!.GetRawCertData();
         string code = Convert.ToHexString(SHA256.HashData([.. cert, .. nonce]), 0, 6);

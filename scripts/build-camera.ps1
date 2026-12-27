@@ -23,10 +23,19 @@ foreach ($file in 'softcam\softcam.cpp','softcamcore\FrameBuffer.cpp','softcamco
     if ([IO.File]::ReadAllText($path) -ne $cpp) { [IO.File]::WriteAllText($path, $cpp) }
 }
 
+# Link the runtime into both filters. The consuming process may not have a VC++ runtime.
+foreach ($file in Get-ChildItem "$source\src\*\*.vcxproj" -Exclude '*_vs2019*') {
+    $project = [IO.File]::ReadAllText($file.FullName)
+    if (!$project.Contains('<RuntimeLibrary>MultiThreaded</RuntimeLibrary>')) {
+        $project = $project.Replace('<ClCompile>', '<ClCompile><RuntimeLibrary>MultiThreaded</RuntimeLibrary>')
+        [IO.File]::WriteAllText($file.FullName, $project.Replace(';msvcrt.lib;', ';'))
+    }
+}
+
 foreach ($platform in 'x64','Win32') {
-    & $msbuild "$source\softcam.sln" /t:softcam /m /nologo /v:minimal /p:Configuration=Release /p:Platform=$platform /p:RuntimeLibrary=MultiThreaded
+    & $msbuild "$source\softcam.sln" /t:softcam /m /nologo /v:minimal /p:Configuration=Release /p:Platform=$platform /p:PostBuildEventUseInBuild=false
     if ($LASTEXITCODE) { throw "Softcam build failed for $platform." }
     $out = New-Item -ItemType Directory -Force "$root\.build\camera\$platform"
-    Copy-Item "$source\dist\bin\$platform\softcam.dll" "$out\SnJakEyeCamera.dll"
+    Copy-Item "$source\$platform\Release\softcam.dll" "$out\SnJakEyeCamera.dll"
 }
 Copy-Item "$source\LICENSE" "$root\.build\camera\Softcam-LICENSE.txt"
