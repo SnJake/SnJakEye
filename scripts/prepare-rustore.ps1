@@ -24,7 +24,10 @@ Copy-Item -LiteralPath "$staging\SnJakEye-Android.apk" -Destination "$package\$a
 Copy-Item -LiteralPath "$root\docs\privacy\ru.md" -Destination "$package\privacy-ru.md"
 
 # Include only the reviewed store files, even if dist already contains other builds.
-$files = 'README.md','short.txt','description.txt','changes.txt','faq.txt','moderation.txt','icon.png'
+$files = 'short.txt','description.txt','changes.txt','faq.txt','icon.png'
+foreach ($note in 'README.md','moderation.txt') {
+    if (Test-Path -LiteralPath "$listing\$note" -PathType Leaf) { $files += $note }
+}
 $files += @($images | ForEach-Object { "screenshots/$($_.Name)" })
 foreach ($file in $files) { Copy-Item -LiteralPath "$listing\$file" -Destination "$package\$file" }
 Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem

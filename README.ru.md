@@ -90,10 +90,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
 ffmpeg -f dshow -i "video=SnJakEye Camera" -frames:v 60 -f null -
 ```
 
-### Подготовка к публикации в RuStore
-
-В [материалах для RuStore](docs/rustore/README.md) есть тексты карточки, скриншоты, пояснения к разрешениям и инструкция для модератора. На компьютере с ключом релизной подписи запустите `powershell -ExecutionPolicy Bypass -File .\scripts\prepare-rustore.ps1`. В `dist` появятся папка и ZIP с номером версии, подписанным APK и материалами. Скрипт работает локально и ничего не отправляет в магазин.
-
 ## Лицензия и зависимости
 
 SnJakEye распространяется по [лицензии MIT](LICENSE). Фильтр Windows использует [Softcam](https://github.com/tshino/softcam) от tshino и [базовые классы DirectShow от Microsoft](https://github.com/microsoft/Windows-classic-samples/tree/main/Samples/Win7Samples/multimedia/directshow/baseclasses). При сборке фильтр получает собственное имя, идентификатор COM и область общей памяти. В комплект Windows входят тексты лицензий фильтра и среды .NET. Приложение Android использует [CameraX](https://developer.android.com/media/camera/camerax).

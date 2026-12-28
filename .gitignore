@@ -1,5 +1,7 @@
 /.build/
 /dist/
+/docs/rustore/README.md
+/docs/rustore/moderation.txt
 /AGENTS.MD
 .gradle/
 .idea/
