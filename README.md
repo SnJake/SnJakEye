@@ -90,6 +90,10 @@ The [desktop tests](tests/Program.cs) exercise image orientation, padding, mirro
 ffmpeg -f dshow -i "video=SnJakEye Camera" -frames:v 60 -f null -
 ```
 
+### Android distribution
+
+The [Russian RuStore listing](docs/rustore/README.md) includes the store copy, screenshots, permissions and review steps. With the existing release signing credentials, run `powershell -ExecutionPolicy Bypass -File .\scripts\prepare-rustore.ps1` to build a signed APK and assemble a versioned folder and ZIP in `dist`. This runs locally and does not submit the app.
+
 ## License and credits
 
 SnJakEye is released under the [MIT license](LICENSE). The Windows filter uses [Softcam](https://github.com/tshino/softcam) by tshino and the [Microsoft DirectShow base classes](https://github.com/microsoft/Windows-classic-samples/tree/main/Samples/Win7Samples/multimedia/directshow/baseclasses). The build gives the filter a separate name, COM identifier and shared memory. The Windows package includes their notices and the .NET runtime notices. Android uses [CameraX](https://developer.android.com/media/camera/camerax).

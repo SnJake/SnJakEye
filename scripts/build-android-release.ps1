@@ -1,5 +1,6 @@
 param(
-    [string]$SigningDirectory = "$env:USERPROFILE\.android\SnJakEye"
+    [string]$SigningDirectory = "$env:USERPROFILE\.android\SnJakEye",
+    [string]$OutputDirectory = (Join-Path (Split-Path $PSScriptRoot) 'dist')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,8 +19,8 @@ $unsigned = "$root\android\app\build\outputs\apk\release\app-release-unsigned.ap
 & "$tools\zipalign.exe" -c -P 16 4 $unsigned
 if ($LASTEXITCODE) { throw 'APK alignment check failed.' }
 
-New-Item -ItemType Directory -Force "$root\dist" | Out-Null
-$apk = "$root\dist\SnJakEye-Android.apk"
+New-Item -ItemType Directory -Force $OutputDirectory | Out-Null
+$apk = Join-Path $OutputDirectory 'SnJakEye-Android.apk'
 $credential = [PSCredential]::new('snjakeye', (Import-Clixml -LiteralPath $password))
 try {
     $env:SNJAKEYE_APKSIGNER_PASS = $credential.GetNetworkCredential().Password
