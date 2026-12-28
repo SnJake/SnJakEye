@@ -1,0 +1,4 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@+id/policy" style="@style/GuideBody" android:textIsSelectable="true"/>
+    <Button android:id="@+id/policyLink" style="@style/GuideLink" android:text="@string/read_online"/>
+</merge>

@@ -1,0 +1,24 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:gravity="center"
+        android:background="@drawable/panel">
+        <ImageView android:layout_width="130dp" android:layout_height="64dp"
+            android:src="@drawable/devices" android:contentDescription="@null"/>
+        <TextView style="@style/GuideTitle" android:gravity="center"
+            android:layout_marginTop="10dp" android:text="@string/windows"/>
+        <TextView style="@style/GuideBody" android:gravity="center"
+            android:text="@string/archive" android:textSize="14sp"/>
+        <Button android:id="@+id/shareLink" style="@style/GuideButton" android:text="@string/share_pc"/>
+        <Button android:id="@+id/copyLink" style="@style/GuideLink" android:layout_width="match_parent"
+            android:text="@string/copy_pc"/>
+    </LinearLayout>
+    <TextView style="@style/GuideTitle" android:text="@string/download_step"/>
+    <TextView style="@style/GuideBody" android:text="@string/download_help"/>
+    <TextView style="@style/GuideTitle" android:text="@string/install_step"/>
+    <TextView style="@style/GuideBody" android:text="@string/install_help"/>
+    <TextView style="@style/GuideTitle" android:text="@string/connect_step"/>
+    <TextView style="@style/GuideBody" android:text="@string/connect_help"/>
+    <TextView style="@style/GuideBody" android:text="@string/usb_setup"/>
+    <Button android:id="@+id/downloadLink" style="@style/GuideLink" android:layout_marginTop="10dp"
+        android:text="@string/open_zip"/>
+</merge>

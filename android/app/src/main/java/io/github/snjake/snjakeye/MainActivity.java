@@ -10,10 +10,8 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
@@ -23,8 +21,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.net.InetAddress;
 import java.util.concurrent.CompletableFuture;
@@ -38,9 +34,11 @@ public final class MainActivity extends ComponentActivity {
     private WifiAddress wifiAddress;
     private Session session;
     private AlertDialog dialog;
+    private Guide guide;
     private boolean wifi, front, paused, foreground;
     private final ActivityResultLauncher<String> permission = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), allowed -> {
+                getPreferences(MODE_PRIVATE).edit().putBoolean("asked", true).apply();
                 if (foreground) refresh();
             });
 
@@ -54,10 +52,12 @@ public final class MainActivity extends ComponentActivity {
         title = findViewById(R.id.title);
         hint = findViewById(R.id.hint);
         action = findViewById(R.id.action);
+        findViewById(R.id.desktop).setOnClickListener(v -> showGuide(true));
+        findViewById(R.id.privacy).setOnClickListener(v -> showGuide(false));
         lens = findViewById(R.id.lens);
         flip = findViewById(R.id.flip);
         flip.setOnClickListener(v -> swap());
-        wifi = getPreferences(MODE_PRIVATE).getBoolean("wifi", false);
+        wifi = getPreferences(MODE_PRIVATE).getBoolean("wifi", true);
         wifiAddress = new WifiAddress(this, () -> {
             if (foreground && wifi && !paused) refresh();
         });
@@ -68,8 +68,7 @@ public final class MainActivity extends ComponentActivity {
             getPreferences(MODE_PRIVATE).edit().putBoolean("wifi", wifi).apply();
             refresh();
         });
-        layoutPanels();
-        if (!permitted()) permission.launch(Manifest.permission.CAMERA);
+        ScreenLayout.arrange(findViewById(R.id.root));
         var provider = ProcessCameraProvider.getInstance(this);
         provider.addListener(() -> {
             if (isDestroyed()) return;
@@ -87,30 +86,15 @@ public final class MainActivity extends ComponentActivity {
         return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
     }
 
-    private void layoutPanels() {
-        boolean wide = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-        LinearLayout root = findViewById(R.id.root);
-        root.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        int margin = Math.round(18 * getResources().getDisplayMetrics().density);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, window) -> {
-            var bars = window.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            v.setPadding(bars.left + margin, bars.top + margin, bars.right + margin, bars.bottom + margin);
-            return window;
-        });
-        View display = root.getChildAt(0);
-        display.getLayoutParams().height = wide ? ViewGroup.LayoutParams.MATCH_PARENT : 0;
-        display.getLayoutParams().width = wide ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
-        LinearLayout.LayoutParams controls = (LinearLayout.LayoutParams) findViewById(R.id.controls).getLayoutParams();
-        controls.width = wide ? Math.round(getResources().getDisplayMetrics().widthPixels * 0.39f)
-                : ViewGroup.LayoutParams.MATCH_PARENT;
-        controls.setMarginStart(wide ? margin : 0);
-        root.requestLayout();
-        root.requestApplyInsets();
+    private void showGuide(boolean desktop) {
+        if (guide != null && guide.isShowing()) return;
+        guide = new Guide(this, desktop);
+        guide.show();
     }
 
     @Override public void onConfigurationChanged(Configuration config) {
         super.onConfigurationChanged(config);
-        layoutPanels();
+        ScreenLayout.arrange(findViewById(R.id.root));
         if (session != null) bind();
     }
 
@@ -127,6 +111,7 @@ public final class MainActivity extends ComponentActivity {
     }
 
     @Override protected void onDestroy() {
+        if (guide != null) guide.dismiss();
         wifiAddress.release();
         if (feed != null) feed.release();
         super.onDestroy();
@@ -139,19 +124,26 @@ public final class MainActivity extends ComponentActivity {
         if (feed != null) feed.stop();
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         preview.setVisibility(View.INVISIBLE);
+        findViewById(R.id.empty).setVisibility(View.VISIBLE);
         flip.setVisibility(View.GONE);
         lens.setVisibility(View.GONE);
     }
 
     private void refresh() {
         disconnect();
-        show(R.string.offline, R.string.offline, R.string.pause_hint, R.string.start);
+        show(R.string.offline, R.string.paused, R.string.pause_hint, R.string.start);
         action.setOnClickListener(v -> { paused = session != null; refresh(); });
         if (paused || !foreground) return;
         if (!permitted()) {
-            show(R.string.offline, R.string.camera_error, R.string.permission, R.string.settings);
-            action.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.parse("package:" + getPackageName()))));
+            boolean settingsOnly = getPreferences(MODE_PRIVATE).getBoolean("asked", false)
+                    && !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA);
+            show(R.string.offline, R.string.access_title, settingsOnly ? R.string.blocked : R.string.access_hint,
+                    settingsOnly ? R.string.settings : R.string.start);
+            action.setOnClickListener(v -> {
+                if (settingsOnly) startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+                else permission.launch(Manifest.permission.CAMERA);
+            });
             return;
         }
         if (feed == null) {
@@ -166,6 +158,7 @@ public final class MainActivity extends ComponentActivity {
         session = new Session(address);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         preview.setVisibility(View.VISIBLE);
+        findViewById(R.id.empty).setVisibility(View.GONE);
         status.setText(R.string.starting);
         bind();
     }
@@ -176,6 +169,8 @@ public final class MainActivity extends ComponentActivity {
         title.setText(heading);
         hint.setText(description);
         action.setText(button);
+        action.setBackgroundResource(button == R.string.stop ? R.drawable.panel : R.drawable.active);
+        action.setTextColor(button == R.string.stop ? 0xFFE4ECFA : 0xFF102122);
     }
 
     private void swap() {

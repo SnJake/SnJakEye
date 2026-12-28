@@ -15,10 +15,14 @@ Switch between the front and rear cameras from either device. The Windows previe
 You need an Android 8.0+ phone with a camera and a 64-bit Windows 10 or 11 PC. Both apps use English or Russian based on the system language.
 
 1. Download both files above or visit the [latest release](https://github.com/SnJake/SnJakEye/releases/latest) for installation notes and checksums.
-2. Install `SnJakEye-Android.apk` on your phone. Open SnJakEye and allow camera access.
+2. Install `SnJakEye-Android.apk` on your phone. Open SnJakEye and allow camera access. From Android app version 1.1.0, tap **Start camera** to request access.
 3. Extract **all** of `SnJakEye-Windows-x64.zip` to a folder you plan to keep. Run `SnJakEye.exe`. The app registers the virtual camera for your Windows account. Leave the `camera` folder next to the executable.
 
 **Switching from a debug build?** The release APK uses a different signing key. If you have the debug APK installed, uninstall it before installing the release. This resets the app’s settings. Future releases can update the signed app in place.
+
+### Starting on your phone
+
+In version 1.1.0 and later, open **PC version** to copy or share the Windows ZIP link. Open the link on your computer. The setup guide and the [privacy policy](docs/privacy/en.md) under **Privacy** work offline and do not require camera permission.
 
 ### Wi-Fi
 

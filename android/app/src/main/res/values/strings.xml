@@ -1,4 +1,29 @@
 <resources>
+    <string name="windows" translatable="false">Windows 10 / 11 · x64</string>
+    <string name="archive" translatable="false">SnJakEye-Windows-x64.zip</string>
+    <string name="webcam">Webcam for your PC</string>
+    <string name="desktop">PC version</string>
+    <string name="privacy_short">Privacy</string>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="support">Support on GitHub Issues</string>
+    <string name="read_online">Open the policy online</string>
+    <string name="close">Back</string>
+    <string name="access_title">Camera access</string>
+    <string name="access_hint">Allow camera access to see the preview. Streaming starts only after you confirm the PC connection.</string>
+    <string name="share_pc">Share the Windows link</string>
+    <string name="copy_pc">Copy ZIP link</string>
+    <string name="copied">Link copied</string>
+    <string name="open_zip">Download the Windows ZIP</string>
+    <string name="download_step">1. Download on your PC</string>
+    <string name="download_help">Send the link to yourself and open it on your PC. You can also find the ZIP under Releases on the project page.\ngithub.com/SnJake/SnJakEye</string>
+    <string name="install_step">2. Run SnJakEye</string>
+    <string name="install_help">Extract the entire ZIP to a permanent folder. Run SnJakEye.exe with the camera folder next to it.</string>
+    <string name="connect_step">3. Connect your phone</string>
+    <string name="connect_help">Choose Wi-Fi on both devices on the same network. Enter the phone IP address on your PC and click Connect. Check the codes, confirm on your phone and select SnJakEye Camera in your video app.</string>
+    <string name="usb_setup">For USB, install Android SDK Platform-Tools on the PC, enable USB debugging on your phone and select USB on both devices.</string>
+    <string name="no_handler">Cannot open the link. It has been copied.</string>
+    <string name="paused">Camera off</string>
+    <string name="blocked">The camera is disabled. See the PC setup guide or enable camera access in settings.</string>
     <string name="app_name" translatable="false">SnJakEye</string>
     <string name="usb" translatable="false">USB</string>
     <string name="wifi" translatable="false">Wi-Fi</string>
@@ -18,7 +43,6 @@
     <string name="start">Start camera</string>
     <string name="pause_hint">The camera and connection are off.</string>
     <string name="camera_error">Camera unavailable</string>
-    <string name="permission">Allow camera access in app settings.</string>
     <string name="settings">Open settings</string>
     <string name="error">Cannot open connection</string>
     <string name="confirm">Share your camera?</string>

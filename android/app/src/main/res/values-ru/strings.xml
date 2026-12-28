@@ -1,4 +1,27 @@
 <resources>
+    <string name="webcam">Веб-камера для ПК</string>
+    <string name="desktop">Версия для ПК</string>
+    <string name="privacy_short">О данных</string>
+    <string name="privacy_title">Конфиденциальность</string>
+    <string name="support">Поддержка в GitHub Issues</string>
+    <string name="read_online">Открыть политику в браузере</string>
+    <string name="close">Назад</string>
+    <string name="access_title">Доступ к камере</string>
+    <string name="access_hint">Камера нужна для предпросмотра. Видео отправится на ПК только после вашего подтверждения.</string>
+    <string name="share_pc">Отправить ссылку на ПК</string>
+    <string name="copy_pc">Скопировать ссылку на ZIP</string>
+    <string name="copied">Ссылка скопирована</string>
+    <string name="open_zip">Скачать ZIP для Windows</string>
+    <string name="download_step">1. Скачайте на компьютере</string>
+    <string name="download_help">Отправьте ссылку себе в мессенджер и откройте её на ПК. Или найдите архив в разделе Releases на странице проекта.\ngithub.com/SnJake/SnJakEye</string>
+    <string name="install_step">2. Запустите SnJakEye</string>
+    <string name="install_help">Распакуйте весь архив в постоянную папку. Запустите SnJakEye.exe. Оставьте папку camera рядом с ним.</string>
+    <string name="connect_step">3. Подключите телефон</string>
+    <string name="connect_help">Выберите Wi-Fi на обоих устройствах в одной сети. Введите IP телефона на ПК и нажмите «Подключиться». Сверьте коды, подтвердите доступ и выберите SnJakEye Camera в видеочате.</string>
+    <string name="usb_setup">Для кабеля установите Android SDK Platform-Tools на ПК, включите отладку по USB на телефоне и выберите USB на обоих устройствах.</string>
+    <string name="no_handler">Не удалось открыть ссылку. Ссылка скопирована.</string>
+    <string name="paused">Камера выключена</string>
+    <string name="blocked">Камера отключена. Инструкция для ПК доступна без разрешения. Включить камеру можно в настройках.</string>
     <string name="waiting">Готово</string>
     <string name="live">В эфире</string>
     <string name="offline">Выключено</string>
@@ -15,7 +38,6 @@
     <string name="start">Включить камеру</string>
     <string name="pause_hint">Камера и передача видео выключены.</string>
     <string name="camera_error">Камера недоступна</string>
-    <string name="permission">Разрешите доступ к камере в настройках приложения.</string>
     <string name="settings">Открыть настройки</string>
     <string name="error">Не удалось открыть соединение</string>
     <string name="confirm">Открыть доступ к камере?</string>

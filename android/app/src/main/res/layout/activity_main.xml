@@ -1,6 +1,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="18dp" android:fitsSystemWindows="true">
+    android:orientation="vertical" android:padding="18dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
         android:orientation="vertical" android:layout_weight="1">
         <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
@@ -18,6 +18,10 @@
             android:layout_height="0dp" android:layout_weight="1" android:background="@drawable/preview">
             <androidx.camera.view.PreviewView android:id="@+id/preview"
                 android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <TextView android:id="@+id/empty" style="@style/GuideTitle"
+                android:layout_gravity="center" android:layout_marginTop="0dp" android:gravity="center"
+                android:drawableTop="@drawable/devices" android:drawablePadding="18dp"
+                android:text="@string/webcam" android:textSize="21sp"/>
             <TextView android:id="@+id/lens" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:layout_gravity="bottom|start"
                 android:layout_margin="16dp" android:textColor="#FFFFFF" android:paddingVertical="9dp"
@@ -45,10 +49,15 @@
                 android:layout_height="wrap_content" android:layout_marginTop="6dp"
                 android:minLines="2" android:textColor="#AFBDCE" android:lineSpacingExtra="3dp"
                 android:textSize="15sp"/>
-            <Button android:id="@+id/action" android:layout_width="match_parent"
-                android:layout_height="54dp" android:layout_marginTop="16dp" android:textAllCaps="false"
-                android:textColor="#E4ECFA" android:textSize="16sp" android:background="@drawable/panel"
-                android:foreground="?android:attr/selectableItemBackground" />
+            <Button android:id="@+id/action" style="@style/GuideButton" />
+            <LinearLayout android:id="@+id/guideLinks" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:gravity="center_vertical">
+                <Button android:id="@+id/desktop" style="@style/GuideLink"
+                    android:text="@string/desktop" android:drawableStart="@drawable/monitor"/>
+                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+                <Button android:id="@+id/privacy" style="@style/GuideLink" android:textColor="#BDCAD9"
+                    android:text="@string/privacy_short" android:drawableStart="@drawable/shield"/>
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
